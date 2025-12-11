@@ -45,7 +45,7 @@ Aplikasi ini dibangun menggunakan teknologi web modern yang ringan dan efisien:
     *   **Font Awesome**: Untuk ikon-ikon yang informatif dan menarik secara visual.
     *   **Google Fonts (Inter)**: Untuk tipografi yang bersih dan mudah dibaca.
 -   **API & Layanan Eksternal**:
-    *   **Gemini API (model gemini-2.5-flash-preview-05-20)**: Menjadi otak di balik semua fitur konversi cerdas.
+    *   **Gemini API (model gemini-2.5-flash)**: Menjadi otak di balik semua fitur konversi cerdas.
 -   **API Browser**:
     *   **Fetch API**: Untuk melakukan permintaan HTTP ke Gemini API.
     *   **Web Storage (localStorage)**: Untuk menyimpan kunci API pengguna di sisi klien.
