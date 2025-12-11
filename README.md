@@ -28,7 +28,7 @@ Aplikasi ini dilengkapi dengan serangkaian fitur yang kuat dan mudah digunakan:
     *   **Navigasi Mudah**: Tombol "Kembali" memungkinkan pengguna untuk beralih antar konverter dengan mudah.
 -   **Fungsi Utilitas Standar**:
     *   **Salin ke Clipboard**: Tombol sekali klik untuk menyalin hasil konversi.
-    *   **Unduh File**: Menyimpan hasil kerja sebagai file .txt, .json, .html, atau .md.
+    *   **Unduh File**: Menyimpan hasil kerja sebagai file .txt, .json, .html, .md, atau .pdf.
 -   **Desain Responsif**: Tampilan yang optimal di berbagai perangkat, mulai dari desktop hingga ponsel.
 -   **Notifikasi Error**: Memberikan umpan balik yang jelas kepada pengguna jika terjadi masalah, terutama saat pemanggilan API.
 
@@ -44,6 +44,7 @@ Aplikasi ini dibangun menggunakan teknologi web modern yang ringan dan efisien:
     *   **Tailwind CSS**: Framework CSS berbasis utilitas untuk membangun desain antarmuka dengan cepat.
     *   **Font Awesome**: Untuk ikon-ikon yang informatif dan menarik secara visual.
     *   **Google Fonts (Inter)**: Untuk tipografi yang bersih dan mudah dibaca.
+    *   **html2pdf.js**: Untuk fitur ekspor dokumen ke format PDF.
 -   **API & Layanan Eksternal**:
     *   **Gemini API (model gemini-2.5-flash)**: Menjadi otak di balik semua fitur konversi cerdas.
 -   **API Browser**:

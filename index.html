@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aplikasi Multi Converter Text to JSON or MARKDOWN</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -299,6 +300,7 @@
                     <div class="flex flex-wrap gap-3">
                         <button id="to-markdown-btn" class="btn btn-primary">Ke Markdown <i class="fas fa-arrow-right ml-2"></i></button>
                         <button id="to-richtext-btn" class="btn btn-primary"><i class="fas fa-arrow-left mr-2"></i> Ke Rich Text</button>
+                        <button id="download-pdf-btn" class="btn btn-secondary"><i class="fas fa-file-pdf mr-2"></i> Unduh PDF</button>
                     </div>
                     <div class="flex flex-wrap gap-3">
                         <button id="copy-richtext-btn" class="btn btn-secondary"><i class="fas fa-copy mr-2"></i> Salin Teks</button>
@@ -353,6 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyMarkdownBtn = document.getElementById('copy-markdown-btn');
     const downloadRichtextHtmlBtn = document.getElementById('download-richtext-html-btn');
     const downloadMarkdownMdBtn = document.getElementById('download-markdown-md-btn');
+    const downloadPdfBtn = document.getElementById('download-pdf-btn');
 
     // --- Global variables ---
     let GEMINI_API_KEY = '';
@@ -644,6 +647,29 @@ document.addEventListener('DOMContentLoaded', () => {
         const safeTitle = title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
         const fullHtml = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:sans-serif;line-height:1.6;padding:2rem;max-width:800px;margin:auto;}</style></head><body>${content}</body></html>`;
         downloadFile(fullHtml, `${safeTitle}.html`, 'text/html;charset=utf-8');
+    });
+    downloadPdfBtn.addEventListener('click', () => {
+        const element = richTextInput;
+        if (!element.innerText.trim()) {
+            showErrorAlert('Tidak ada konten untuk diunduh!');
+            return;
+        }
+        const title = richTextInput.querySelector('h1, h2, h3')?.innerText.trim() || 'dokumen';
+        const safeTitle = title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+
+        const opt = {
+            margin:       1,
+            filename:     `${safeTitle}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+
+        // Use html2pdf to download
+        html2pdf().set(opt).from(element).save().catch(err => {
+            console.error('PDF generation error:', err);
+            showErrorAlert('Gagal membuat PDF.');
+        });
     });
     downloadMarkdownMdBtn.addEventListener('click', () => {
         const title = markdownOutput.value.split('\n')[0].replace(/#/g, '').trim() || 'dokumen';
